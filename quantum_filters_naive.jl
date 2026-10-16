@@ -26,10 +26,10 @@ function rcov_quantum_filter(reps, eps, k, α=4, τ=0.1; limit1=2, limit2=1.5)
     return .! estimated_poison_ind
 end
 
-function rcov_auto_quantum_filter(reps, eps, α=4, τ=0.1; limit1=2, limit2=1.5)
-    reps_pca, U = pca(reps, 100)
+function rcov_auto_quantum_filter(reps, eps, α=4, τ=0.1; limit1=2, limit2=1.5, k_max=100)
+    reps_pca, U = pca(reps, k_max)
     best_opnorm, best_selected, best_k = -Inf, nothing, nothing
-    for k in round.(Int, range(1, sqrt(100), length=10) .^ 2)
+    for k in round.(Int, range(1, sqrt(k_max), length=round(Int, sqrt(k_max))) .^ 2)
         selected = rcov_quantum_filter(reps, eps, k, α, τ; limit1=limit1, limit2=limit2)
         Σ = cov(reps_pca[:, selected]')
         Σ′ = cov((Σ^(-1/2)*reps_pca)')

@@ -32,10 +32,10 @@ for name in ARGS
     npzwrite("output/$(name)/mask-kmeans-target.npy", kmeans_poison_ind)
 
     @printf("%s: Running quantum filter (Naive)\n", name)
-    quantum_poison_ind = .! rcov_auto_quantum_filter(reps, eps)
+    quantum_poison_ind = .! rcov_auto_quantum_filter(reps, eps; k_max=144)
     poison_removed = sum(quantum_poison_ind[end-eps+1:end])
     clean_removed = removed - poison_removed
     @show poison_removed, clean_removed
     @printf(log_file, "%s-quantum: %d, %d\n", name, poison_removed, clean_removed)
-    npzwrite("output/$(name)/mask-rcov2-target.npy", quantum_poison_ind)
+    npzwrite("output/$(name)/mask-naive-target.npy", quantum_poison_ind)
 end
